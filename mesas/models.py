@@ -24,7 +24,7 @@ class Mesa(models.Model):
     def save(self, *args, **kwargs):
         # Generar la URL del QR
         if not self.qr_code or not self.pk:
-            url = f"http://localhost:8000/mesa/{self.numero}/"  # cambiá esto al dominio real
+            url = f"http://192.168.0.38:5173/mesa/{self.numero}/"  # cambiá esto al dominio real
             # Crear el QR
             qr_img = qrcode.make(url)
             buffer = BytesIO()

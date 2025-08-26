@@ -11,8 +11,8 @@ MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 # Clave secreta y modo debug
 SECRET_KEY = 'django-insecure-51)(o5%uq!7@nbl2a@zih!=46-*j$qqom@5dj9^p&3t1o8yo7r'
 DEBUG = True
-ALLOWED_HOSTS = ['*']
-
+#ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = ["*",'panozoelectronica.com.ar',"181.30.157.102"]
 # Aplicaciones instaladas
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -49,6 +49,9 @@ MIDDLEWARE = [
 # CORS (solo para desarrollo, restringir en producción)
 CORS_ALLOWED_ORIGINS = [
     "http://192.168.0.38:5173",  # IP del React + puerto de Vite
+    "http://181.30.157.102:5173",
+    "http://panozoelectronica.com.ar:5173",
+    "http://panozoelectronica.com.ar",      #
 ]
 
 # URLs principales
@@ -109,6 +112,6 @@ REST_FRAMEWORK = {
         'rest_framework_simplejwt.authentication.JWTAuthentication',
     ),
     'DEFAULT_PERMISSION_CLASSES': (
-        'rest_framework.permissions.IsAuthenticated',
+        'rest_framework.permissions.AllowAny',
     ),
 }
